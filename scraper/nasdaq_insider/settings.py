@@ -16,7 +16,7 @@ ADDONS = {}
 
 
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
-#USER_AGENT = "nasdaq_insider (+http://www.yourdomain.com)"
+USER_AGENT = "NasdaqInsiderTracker/0.1 (university data warehouse project; contact: 236525@student.uek.krakow.pl)"
 
 # Obey robots.txt rules
 ROBOTSTXT_OBEY = True
