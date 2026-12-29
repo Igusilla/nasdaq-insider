@@ -1,0 +1,2 @@
+# NASDAQ Insider Tracker
+Projekt z przedmiotu **Hurtownie danych** — system do automatycznego zbierania, przetwarzania i analizy danych o transakcjach insiderów (zarząd, dyrektorzy, główni akcjonariusze) oraz zdarzeniach korporacyjnych w spółkach z indeksu **NASDAQ-100**.

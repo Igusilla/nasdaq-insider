@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Scrapy & local dumps
+.scrapy/
+httpcache/
+*.log
+data/raw/
+data/processed/
+*.jsonl
+*.csv
+
+# Local infra volumes
+pgdata/
+minio_data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
