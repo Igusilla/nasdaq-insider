@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 import re
 import scrapy
 from itemloaders.processors import MapCompose, TakeFirst
@@ -43,6 +43,20 @@ def parse_float(value):
     try:
         return float(cleaned)
     except ValueError:
+        return None
+
+
+def parse_price(value):
+    parsed = parse_float(value)
+    return round(parsed, 4) if parsed is not None else None
+
+
+def parse_timestamp_date(value):
+    if value is None:
+        return None
+    try:
+        return datetime.fromtimestamp(int(value), tz=timezone.utc).date().isoformat()
+    except (ValueError, TypeError, OSError):
         return None
 
 
@@ -96,6 +110,22 @@ class InsiderTradeItem(scrapy.Item):
     filing_date = scrapy.Field()
     sec_form_url = scrapy.Field()
     sec_accession_no = scrapy.Field()
+    source = scrapy.Field()
+    source_url = scrapy.Field()
+    scraped_at = scrapy.Field()
+
+
+class DailyQuoteItem(scrapy.Item):
+    ticker = scrapy.Field(input_processor=MapCompose(clean_text, str.upper))
+    trade_date = scrapy.Field(input_processor=MapCompose(parse_timestamp_date))
+    open = scrapy.Field(input_processor=MapCompose(parse_price))
+    high = scrapy.Field(input_processor=MapCompose(parse_price))
+    low = scrapy.Field(input_processor=MapCompose(parse_price))
+    close = scrapy.Field(input_processor=MapCompose(parse_price))
+    adj_close = scrapy.Field(input_processor=MapCompose(parse_price))
+    volume = scrapy.Field(input_processor=MapCompose(parse_int))
+    currency = scrapy.Field()
+    exchange = scrapy.Field()
     source = scrapy.Field()
     source_url = scrapy.Field()
     scraped_at = scrapy.Field()
